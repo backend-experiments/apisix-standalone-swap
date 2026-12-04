@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 랩용 Spring Boot 앱. 운영과 같은 Boot 3.5.12 · Java 25 · Tomcat 동기 서블릿 출력 -->
+<!-- 실험용 Spring Boot 앱. 운영과 같은 Boot 3.5.12 · Java 25 · Tomcat 동기 서블릿 출력 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>

@@ -1,4 +1,4 @@
-// 랩용 Spring Boot 앱. Go 앱(app/main.go)과 같은 엔드포인트를 Tomcat 동기 서블릿으로 낸다.
+// 실험용 Spring Boot 앱. Go 앱(app/main.go)과 같은 엔드포인트를 Tomcat 동기 서블릿으로 낸다.
 // 다운로드는 요청 스레드가 응답 출력 스트림에 직접 쓴다 (운영 다운로드 컨트롤러와 같은 방식).
 package lab;
 
