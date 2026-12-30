@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
-/** Go 앱(app/main.go)과 같은 엔드포인트. 종료 설정은 Spring Boot 기본값(graceful, 30초)을 그대로 쓴다. */
+/** Go 앱(app/main.go)과 같은 엔드포인트. 종료는 Spring Boot 기본값(graceful, 30초)이다. */
 @SpringBootApplication
 @RestController
 public class DownloadApp {

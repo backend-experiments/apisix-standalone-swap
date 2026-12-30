@@ -69,7 +69,8 @@ def worker_lag(log, folder):
             first_new = min(a for a, _, r in rows if r == target)
             last_old = max((a for a, _, r in rows if r == current), default=0)
             logs = sh("sh", "-c", f"docker compose logs --no-color -t --since {since} gateway 2>&1")
-            stamps = [float(m) for m in re.findall(r"T\d\d:\d\d:(\d\d\.\d{6})\d*Z .*apisix\.yaml reloaded", logs)]
+            stamps = [int(m) * 60 + float(s) for m, s in
+                      re.findall(r"T\d\d:(\d\d):(\d\d\.\d{6})\d*Z .*apisix\.yaml reloaded", logs)]
             spread = (max(stamps) - min(stamps)) * 1000 if stamps else 0
             log(f"라우트 변경 {i + 1}: 첫 신규 응답 {first_new:.2f}초, 마지막 이전 응답 {last_old:.2f}초, "
                 f"다시 읽은 프로세스 {len(stamps)}개, 읽은 시각의 차이 {spread:.0f}ms")
