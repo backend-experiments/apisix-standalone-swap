@@ -4,7 +4,7 @@ import os
 import re
 import time
 
-from lab import (NETWORK, RESULTS, compose_env, container, curl, remove_all, reset, sh, start_release, wait_healthy,
+from lab import (NETWORK, compose_env, container, curl, remove_all, reset, sh, start_release, wait_healthy,
                  wait_release, write_route)
 
 
@@ -78,8 +78,7 @@ def worker_lag(log, folder):
             time.sleep(1)
 
 
-def main():
-    folder = os.path.join(RESULTS, "observations")
+def main(folder):
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, "observations.md"), "w") as f:
         f.write("# 사전 관측\n\n")

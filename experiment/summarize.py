@@ -96,6 +96,10 @@ def main():
     out += ["", f"제외한 회차: {len(left_out)}"]
     for f in left_out:
         out.append(f"- {os.path.basename(f)}: {open(os.path.join(f, 'excluded.txt')).read().strip()}")
+    thrown = os.path.join(RESULTS, "discarded", "discarded.csv")
+    thrown = list(csv.DictReader(open(thrown))) if os.path.exists(thrown) else []
+    out += ["", f"버리고 다시 측정한 회차: {len(thrown)}"]
+    out += [f"- {r['회차']}: {r['사유']}" for r in thrown]
     with open(os.path.join(RESULTS, "summary.md"), "w") as f:
         f.write("\n".join(out) + "\n")
     print("\n".join(out))
