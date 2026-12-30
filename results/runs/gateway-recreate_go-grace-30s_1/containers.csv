@@ -1,0 +1,6 @@
+at,container,event,signal
+0.101,swap-lab-gateway-1,kill,3
+10.108,swap-lab-gateway-1,kill,9
+10.172,swap-lab-gateway-1,die,
+10.186,swap-lab-gateway-1,destroy,
+10.241,swap-lab-gateway-1,start,

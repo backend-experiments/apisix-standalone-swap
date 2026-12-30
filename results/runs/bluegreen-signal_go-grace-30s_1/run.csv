@@ -1,0 +1,2 @@
+deploy,shutdown,result
+bluegreen-signal,go-grace-30s,ok

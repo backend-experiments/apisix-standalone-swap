@@ -1,0 +1,2 @@
+deploy,shutdown,result
+bluegreen-unconfirmed,go-grace-30s,ok

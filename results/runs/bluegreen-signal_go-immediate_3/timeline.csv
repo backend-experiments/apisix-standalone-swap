@@ -1,0 +1,7 @@
+at,event
+0.000,deploy_start
+0.093,new_started
+5.125,new_healthy
+5.184,route_written
+6.948,route_confirmed
+6.978,deploy_end

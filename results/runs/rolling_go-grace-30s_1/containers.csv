@@ -1,0 +1,7 @@
+at,container,event,signal
+0.214,swap-lab-app-2,create,
+0.263,swap-lab-app-2,start,
+5.284,swap-lab-app-2,health_status: healthy,
+5.422,swap-lab-app-1,kill,15
+20.197,swap-lab-app-1,die,
+20.224,swap-lab-app-1,destroy,
