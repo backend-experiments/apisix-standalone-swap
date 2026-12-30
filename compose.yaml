@@ -1,0 +1,23 @@
+name: swap-lab
+
+services:
+  gateway:
+    build: gateway
+    image: swap-lab-gateway
+    ports:
+      - "127.0.0.1:19080:9080"
+    volumes:
+      # 디렉터리 단위로 마운트해 새 파일로 바꿔치기(rename)해도 반영되게 한다
+      - gateway-conf:/usr/local/apisix/conf
+
+  # 재생성 · 롤링 교체가 쓰는 앱. 블루/그린은 릴리스마다 컨테이너를 따로 만든다 (experiment/deploy.py)
+  app:
+    image: ${APP_IMAGE:-swap-lab-app}
+    environment:
+      RELEASE: ${RELEASE:-v1}
+      SHUTDOWN_GRACE: ${SHUTDOWN_GRACE:-0s}
+      STARTUP_DELAY: ${STARTUP_DELAY:-0s}
+    stop_grace_period: ${STOP_GRACE:-10s}
+
+volumes:
+  gateway-conf:

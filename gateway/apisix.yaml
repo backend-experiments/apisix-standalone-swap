@@ -1,0 +1,8 @@
+routes:
+  - id: download
+    uri: /*
+    upstream:
+      type: roundrobin
+      nodes:
+        "app:8080": 1
+#END
